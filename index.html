@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <title>Point Cloud Stitching for Scan to BIM in Revit</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="canonical" href="">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="navigation">
+        <div class="nav__container">
+            <div class="nav__brand">
+                <span class="nav__logo">⚡</span>
+                <span class="nav__title">Scan to BIM</span>
+            </div>
+            <ul class="nav__menu" id="nav-menu">
+                <li class="nav__item">
+                    <a href="#overview" class="nav__link">Overview</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#pipeline" class="nav__link">Pipeline Stages</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#practices" class="nav__link">Best Practices</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#benefits" class="nav__link">Benefits</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero__container">
+            <div class="hero__content">
+                <h1 class="hero__title">Point Cloud Stitching for Scan to BIM in Revit</h1>
+                <p class="hero__subtitle">Transform raw laser scans into precise, geolocated BIM models for Architecture, Engineering and Construction (AEC)</p>
+                <button class="btn btn--primary btn--lg hero__cta" onclick="scrollToSection('overview')">
+                    Explore the Process
+                </button>
+            </div>
+            <div class="hero__image">
+                <img src="https://pplx-res.cloudinary.com/image/upload/v1748571682/pplx_project_search_images/46863d62af19fde3e4e99f5588cf1a56adeb3487.jpg" alt="Scan to BIM Process" class="hero__img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Overview Section -->
+    <section class="section" id="overview">
+        <div class="container">
+            <div class="section__header">
+                <h2 class="section__title">Overview</h2>
+                <p class="section__description">As-built documentation and digital twins depend heavily on accurate point cloud registration. Whether you're retrofitting a historic theater or commissioning a new campus, the same five-stage stitching pipeline underpins reliable Scan to BIM and Virtual Design & Construction (VDC) in Autodesk Revit.</p>
+            </div>
+            
+            <div class="overview__grid">
+                <div class="overview__card">
+                    <div class="overview__icon">🔍</div>
+                    <h3>Clash Detection & Coordination</h3>
+                    <p>Misalignments propagate errors into coordination reviews, leading to costly rework on site.</p>
+                </div>
+                <div class="overview__card">
+                    <div class="overview__icon">🏢</div>
+                    <h3>Facility Management & Digital Twins</h3>
+                    <p>Geolocated clouds enable seamless integration with GIS and IoT sensor data for operations.</p>
+                </div>
+            </div>
+
+            <div class="overview__visual">
+                <img src="https://pplx-res.cloudinary.com/image/upload/v1754119008/pplx_project_search_images/e82394d6a018c04997439531b37fa06c151c6054.jpg" alt="Digital Twin Visualization" class="overview__img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Pipeline Stages Section -->
+    <section class="section section--alt" id="pipeline">
+        <div class="container">
+            <div class="section__header">
+                <h2 class="section__title">Five-Stage Pipeline</h2>
+                <p class="section__description">A systematic approach to transforming raw laser scans into reliable BIM models</p>
+            </div>
+
+            <div class="pipeline">
+                <div class="pipeline__stage" data-stage="1">
+                    <div class="pipeline__stage-header" onclick="toggleAccordion(this)">
+                        <div class="pipeline__stage-number">1</div>
+                        <div class="pipeline__stage-content">
+                            <h3 class="pipeline__stage-title">Preprocessing</h3>
+                            <p class="pipeline__stage-subtitle">Voxel Downsampling & Noise Removal</p>
+                        </div>
+                        <div class="pipeline__stage-icon">+</div>
+                    </div>
+                    <div class="pipeline__stage-details">
+                        <p>Begin by downsampling raw scans to balance fidelity and performance. Select a voxel size based on project LOD:</p>
+                        <p><strong>Interiors (LOD 300):</strong> 5–10 mm voxels retain walls and MEP runs without overloading Revit.</p>
+                    </div>
+                </div>
+
+                <div class="pipeline__stage" data-stage="2">
+                    <div class="pipeline__stage-header" onclick="toggleAccordion(this)">
+                        <div class="pipeline__stage-number">2</div>
+                        <div class="pipeline__stage-content">
+                            <h3 class="pipeline__stage-title">Coarse Alignment</h3>
+                            <p class="pipeline__stage-subtitle">Feature-Based Pairwise Matching</p>
+                        </div>
+                        <div class="pipeline__stage-icon">+</div>
+                    </div>
+                    <div class="pipeline__stage-details">
+                        <p>Feed descriptor correspondences into a RANSAC estimator to compute an initial 6-DoF transform per scan pair.</p>
+                        <p><strong>Quality Target:</strong> Typical residuals of 1–2 cm are acceptable seeds for fine registration.</p>
+                    </div>
+                </div>
+
+                <div class="pipeline__stage" data-stage="3">
+                    <div class="pipeline__stage-header" onclick="toggleAccordion(this)">
+                        <div class="pipeline__stage-number">3</div>
+                        <div class="pipeline__stage-content">
+                            <h3 class="pipeline__stage-title">Fine Registration</h3>
+                            <p class="pipeline__stage-subtitle">Iterative Closest Point (ICP)</p>
+                        </div>
+                        <div class="pipeline__stage-icon">+</div>
+                    </div>
+                    <div class="pipeline__stage-details">
+                        <p>Tune your max-correspondence distance to 3–5 cm and convergence threshold (e.g., RMSE change <0.5 mm) to prevent over-fitting noise.</p>
+                        <p><strong>Result:</strong> This stage refines the initial alignment to achieve millimeter-level accuracy.</p>
+                    </div>
+                </div>
+
+                <div class="pipeline__stage" data-stage="4">
+                    <div class="pipeline__stage-header" onclick="toggleAccordion(this)">
+                        <div class="pipeline__stage-number">4</div>
+                        <div class="pipeline__stage-content">
+                            <h3 class="pipeline__stage-title">Global Optimization</h3>
+                            <p class="pipeline__stage-subtitle">Loop Closure & Bundle Adjustment</p>
+                        </div>
+                        <div class="pipeline__stage-icon">+</div>
+                    </div>
+                    <div class="pipeline__stage-details">
+                        <p>Optimize the entire network of scan positions simultaneously to minimize accumulated drift.</p>
+                        <p><strong>Critical for:</strong> Essential for large-scale projects to maintain global consistency across all scan positions.</p>
+                    </div>
+                </div>
+
+                <div class="pipeline__stage" data-stage="5">
+                    <div class="pipeline__stage-header" onclick="toggleAccordion(this)">
+                        <div class="pipeline__stage-number">5</div>
+                        <div class="pipeline__stage-content">
+                            <h3 class="pipeline__stage-title">Fusion</h3>
+                            <p class="pipeline__stage-subtitle">RCP/RCS Export</p>
+                        </div>
+                        <div class="pipeline__stage-icon">+</div>
+                    </div>
+                    <div class="pipeline__stage-details">
+                        <p>Adjust clipping planes to isolate areas for modeling and export to Revit-compatible formats.</p>
+                        <p><strong>Output:</strong> Final output ready for BIM modeling workflows in Autodesk Revit.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pipeline__visual">
+                <img src="https://pplx-res.cloudinary.com/image/upload/v1748602134/pplx_project_search_images/29552bfa635c48584ca7aa0c8be170db6e0b8de3.jpg" alt="Point Cloud Processing" class="pipeline__img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Practices Section -->
+    <section class="section" id="practices">
+        <div class="container">
+            <div class="section__header">
+                <h2 class="section__title">Best Practices</h2>
+                <p class="section__description">Essential guidelines for successful AEC projects</p>
+            </div>
+
+            <div class="practices__grid">
+                <div class="practices__category">
+                    <div class="practices__icon">📋</div>
+                    <h3>Field Scan Planning</h3>
+                    <ul class="practices__list">
+                        <li>Plan scan positions for 30% overlap minimum</li>
+                        <li>Consider lighting conditions and reflective surfaces</li>
+                        <li>Document scan positions for future reference</li>
+                    </ul>
+                </div>
+
+                <div class="practices__category">
+                    <div class="practices__icon">⚙️</div>
+                    <h3>Data Processing</h3>
+                    <ul class="practices__list">
+                        <li>Use appropriate voxel sizes based on LOD requirements</li>
+                        <li>Maintain consistent coordinate systems</li>
+                        <li>Validate registration quality at each stage</li>
+                    </ul>
+                </div>
+
+                <div class="practices__category">
+                    <div class="practices__icon">🔗</div>
+                    <h3>Revit Integration</h3>
+                    <ul class="practices__list">
+                        <li>Link point clouds using shared coordinates</li>
+                        <li>Use view ranges to isolate modeling areas</li>
+                        <li>Manage point cloud visibility for performance</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="section section--alt" id="benefits">
+        <div class="container">
+            <div class="section__header">
+                <h2 class="section__title">Key Benefits</h2>
+                <p class="section__description">Why accurate point cloud registration matters</p>
+            </div>
+
+            <div class="benefits__grid">
+                <div class="benefits__card">
+                    <div class="benefits__icon">🔍</div>
+                    <h3>Clash Detection</h3>
+                    <p>Precise registration prevents coordination errors and costly rework</p>
+                </div>
+
+                <div class="benefits__card">
+                    <div class="benefits__icon">🔗</div>
+                    <h3>Digital Twins</h3>
+                    <p>Geolocated clouds integrate with GIS and IoT sensor data</p>
+                </div>
+
+                <div class="benefits__card">
+                    <div class="benefits__icon">📐</div>
+                    <h3>As-Built Documentation</h3>
+                    <p>Accurate representation of existing conditions for renovation projects</p>
+                </div>
+
+                <div class="benefits__card">
+                    <div class="benefits__icon">✅</div>
+                    <h3>Quality Assurance</h3>
+                    <p>Millimeter-level accuracy for fabrication and construction validation</p>
+                </div>
+            </div>
+
+            <div class="benefits__visual">
+                <img src="https://pplx-res.cloudinary.com/image/upload/v1753978585/pplx_project_search_images/a6b41fbc732eb4498f9af8c2e53a719dd50772bd.jpg" alt="BIM Lifecycle" class="benefits__img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <p>&copy; 2025 Point Cloud Stitching for Scan to BIM. Professional AEC solutions.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
